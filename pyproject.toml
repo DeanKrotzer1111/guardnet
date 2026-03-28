@@ -1,0 +1,93 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "guardnet"
+version = "1.0.0"
+description = "Real-Time AI Content Safety API - Prompt injection detection, PII redaction, toxicity scoring, and hallucination risk assessment"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Dean Krotzer" },
+]
+keywords = ["ai-safety", "content-moderation", "prompt-injection", "pii-detection", "llm-security"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "alembic>=1.14.0",
+    "asyncpg>=0.30.0",
+    "aiosqlite>=0.20.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+    "httpx>=0.28.0",
+    "redis>=5.2.0",
+    "celery>=5.4.0",
+    "websockets>=14.0",
+    "python-multipart>=0.0.17",
+    "pyyaml>=6.0.2",
+    "structlog>=24.4.0",
+    "prometheus-client>=0.21.0",
+    "scikit-learn>=1.6.0",
+    "numpy>=2.0.0",
+    "spacy>=3.8.0",
+    "transformers>=4.46.0",
+    "torch>=2.5.0",
+    "better-profanity>=0.7.0",
+    "presidio-analyzer>=2.2.0",
+    "presidio-anonymizer>=2.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "pytest-mock>=3.14.0",
+    "httpx>=0.28.0",
+    "factory-boy>=3.3.0",
+    "faker>=30.0.0",
+    "mypy>=1.13.0",
+    "ruff>=0.8.0",
+    "pre-commit>=4.0.0",
+    "aiosqlite>=0.20.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/DeanKrotzer1111/guardnet"
+Repository = "https://github.com/DeanKrotzer1111/guardnet"
+Issues = "https://github.com/DeanKrotzer1111/guardnet/issues"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "SIM", "TCH"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
